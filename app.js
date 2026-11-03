@@ -1,5 +1,5 @@
 /* ================================================================
-   TOP TV - App Vercel (ES5 Puro)
+   TOP TV - App Vercel (ES5 Puro + Proxy CORS)
    ================================================================ */
 
 var APP = {
@@ -109,11 +109,13 @@ var APP = {
     },
 
     httpGet: function (url, ok, fail) {
+        // Proxy CORS para contornar bloqueio HTTPS->HTTP no Vercel
+        var proxyUrl = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url);
         var x = new XMLHttpRequest();
         x.onreadystatechange = function () {
             if (x.readyState === 4) { if (x.status === 200) ok(x.responseText); else fail(); }
         };
-        try { x.open('GET', url, true); x.timeout = 30000; x.send(); } catch (e) { fail(); }
+        try { x.open('GET', proxyUrl, true); x.timeout = 30000; x.send(); } catch (e) { fail(); }
     },
 
     openSection: function (section) {
