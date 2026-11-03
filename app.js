@@ -1,5 +1,5 @@
 /* ================================================================
-   TOP TV - App Vercel (ES5 Puro + Proxy CORS + Auto HTTP)
+   TOP TV - App Vercel (ES5 Puro + Proxy Interno + Auto HTTP)
    ================================================================ */
 
 var APP = {
@@ -93,7 +93,7 @@ var APP = {
         var err = document.getElementById('login-error');
         if (!s || !u || !p) { err.innerHTML = 'Preencha todos os campos.'; return; }
         
-        // CORREÇÃO: Adiciona http:// se o usuário não digitou
+        // Adiciona http:// se o usuário não digitou
         if (s.indexOf('http') !== 0) { s = 'http://' + s; }
         
         if (s.charAt(s.length - 1) === '/') s = s.substring(0, s.length - 1);
@@ -115,8 +115,8 @@ var APP = {
     },
 
     httpGet: function (url, ok, fail) {
-        // CORREÇÃO: Trocado allorigins por corsproxy.io
-        var proxyUrl = 'https://corsproxy.io/?' + encodeURIComponent(url);
+        // AGORA USA O PROXY DA PRÓPRIA VERCEL
+        var proxyUrl = '/api/proxy?url=' + encodeURIComponent(url);
         var x = new XMLHttpRequest();
         x.onreadystatechange = function () {
             if (x.readyState === 4) { 
