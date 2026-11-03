@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Top TV</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <object id="pluginPlayer" classid="clsid:SAMSUNG-INFOLINK-PLAYER" style="position:absolute;left:0;top:0;width:1280px;height:720px;visibility:hidden;background:#000;z-index:1;"></object>
+
+    <!-- TELA 1: LOGIN -->
+    <div id="screen-login" class="screen active">
+        <div class="login-box">
+            <h1 class="logo">TOP TV</h1>
+            <p class="subtitle">Entre com seus dados Xtream Codes</p>
+            <div class="form-group">
+                <label>Servidor (URL)</label>
+                <input type="text" id="input-server" placeholder="http://servidor.com:8080">
+            </div>
+            <div class="form-group">
+                <label>Usuario</label>
+                <input type="text" id="input-user" placeholder="seu_usuario">
+            </div>
+            <div class="form-group">
+                <label>Senha</label>
+                <input type="password" id="input-pass" placeholder="sua_senha">
+            </div>
+            <div id="login-error" class="error-msg"></div>
+            <button id="btn-login" class="btn-primary focusable" data-action="login">ENTRAR</button>
+        </div>
+    </div>
+
+    <!-- TELA 2: DASHBOARD -->
+    <div id="screen-dashboard" class="screen">
+        <div class="topbar">
+            <span class="brand">TOP TV</span>
+            <span id="user-info" class="user-info"></span>
+        </div>
+        <div class="dashboard-menu">
+            <div class="menu-card focusable" data-action="open-section" data-section="live">
+                <div class="menu-icon">&#9654;</div>
+                <div class="menu-title">TV AO VIVO</div>
+            </div>
+            <div class="menu-card focusable" data-action="open-section" data-section="vod">
+                <div class="menu-icon">&#127916;</div>
+                <div class="menu-title">FILMES</div>
+            </div>
+            <div class="menu-card focusable" data-action="open-section" data-section="series">
+                <div class="menu-icon">&#128250;</div>
+                <div class="menu-title">SERIES</div>
+            </div>
+        </div>
+        <div class="hint">Use as setas do controle e OK para selecionar</div>
+    </div>
+
+    <!-- TELA 3: BROWSE -->
+    <div id="screen-browse" class="screen">
+        <div class="topbar">
+            <span id="browse-title" class="page-title">TV AO VIVO</span>
+            <span class="hint-small">Voltar: RETURN</span>
+        </div>
+        <div class="browse-container">
+            <div class="categories-panel">
+                <div class="panel-header">CATEGORIAS</div>
+                <div id="categories-list" class="list-vertical"></div>
+            </div>
+            <div class="content-panel">
+                <div class="panel-header" id="content-panel-title">CONTEUDOS</div>
+                <div class="search-bar" id="search-bar">
+                    <span class="search-icon">&#128269;</span>
+                    <input type="text" id="search-input" class="search-input" placeholder="Buscar nome...">
+                    <span class="search-count" id="search-count"></span>
+                </div>
+                <div id="content-grid" class="grid-4col"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TELA 4: SERIE -->
+    <div id="screen-series" class="screen">
+        <div class="topbar">
+            <span id="series-title" class="page-title">Serie</span>
+            <span class="hint-small">Voltar: RETURN</span>
+        </div>
+        <div class="browse-container">
+            <div class="categories-panel">
+                <div class="panel-header">TEMPORADAS</div>
+                <div id="seasons-list" class="list-vertical"></div>
+            </div>
+            <div class="content-panel">
+                <div class="panel-header" id="episodes-panel-title">EPISODIOS</div>
+                <div class="search-bar" id="series-search-bar">
+                    <span class="search-icon">&#128269;</span>
+                    <input type="text" id="series-search-input" class="search-input" placeholder="Buscar episodio...">
+                    <span class="search-count" id="series-search-count"></span>
+                </div>
+                <div id="episodes-grid" class="grid-4col"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TELA 5: PLAYER -->
+    <div id="screen-player" class="screen">
+        <div class="player-overlay">
+            <div id="player-title" class="player-title"></div>
+            <div class="player-hint">OK: Pausar | RETURN: Sair</div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
