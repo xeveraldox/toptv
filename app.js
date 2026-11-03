@@ -1,5 +1,5 @@
 /* ================================================================
-   TOP TV - App Vercel (ES5 Puro + Proxy CORS)
+   TOP TV - App Vercel (ES5 Puro + Proxy CORS + Auto HTTP)
    ================================================================ */
 
 var APP = {
@@ -92,9 +92,15 @@ var APP = {
         var p = APP.trim(document.getElementById('input-pass').value);
         var err = document.getElementById('login-error');
         if (!s || !u || !p) { err.innerHTML = 'Preencha todos os campos.'; return; }
+        
+        // CORREÇÃO: Adiciona http:// se o usuário não digitou
+        if (s.indexOf('http') !== 0) { s = 'http://' + s; }
+        
         if (s.charAt(s.length - 1) === '/') s = s.substring(0, s.length - 1);
+        
         err.innerHTML = 'Conectando...';
         var url = s + '/player_api.php?username=' + encodeURIComponent(u) + '&password=' + encodeURIComponent(p);
+        
         APP.httpGet(url, function (text) {
             try {
                 var d = JSON.parse(text);
@@ -105,15 +111,22 @@ var APP = {
                     APP.showScreen('dashboard');
                 } else err.innerHTML = 'Usuario ou senha invalidos.';
             } catch (e) { err.innerHTML = 'Resposta invalida do servidor.'; }
-        }, function () { err.innerHTML = 'Falha ao conectar. Verifique a URL.'; });
+        }, function () { err.innerHTML = 'Falha ao conectar. Verifique a URL e a conexão.'; });
     },
 
     httpGet: function (url, ok, fail) {
-        // Proxy CORS para contornar bloqueio HTTPS->HTTP no Vercel
-        var proxyUrl = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url);
+        // CORREÇÃO: Trocado allorigins por corsproxy.io
+        var proxyUrl = 'https://corsproxy.io/?' + encodeURIComponent(url);
         var x = new XMLHttpRequest();
         x.onreadystatechange = function () {
-            if (x.readyState === 4) { if (x.status === 200) ok(x.responseText); else fail(); }
+            if (x.readyState === 4) { 
+                if (x.status === 200) {
+                    ok(x.responseText); 
+                } else {
+                    console.log('Erro do Proxy HTTP Status:', x.status);
+                    fail(); 
+                }
+            }
         };
         try { x.open('GET', proxyUrl, true); x.timeout = 30000; x.send(); } catch (e) { fail(); }
     },
